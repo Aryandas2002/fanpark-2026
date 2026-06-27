@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fanpark",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5733"],
+      "port": 5733
+    }
+  ]
+}

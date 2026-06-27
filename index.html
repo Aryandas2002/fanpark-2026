@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Fan Park · FIFA World Cup 2026 · live scores, groups &amp; bracket</title>
+    <meta
+      name="description"
+      content="An unofficial 2026 FIFA World Cup companion. Pick a nation, get a passport, follow every kick across the United States, Canada and Mexico."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- SVG filter defs — used by .result flag wave on hover -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <defs>
+        <filter id="flag-wave" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="3" result="turb">
+            <animate attributeName="baseFrequency"
+                     dur="6s"
+                     values="0.012 0.024; 0.018 0.034; 0.014 0.026; 0.012 0.024"
+                     repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="turb" scale="16" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Stadium background -->
+    <div class="stadium" aria-hidden="true">
+      <div class="floodlight floodlight-a"></div>
+      <div class="floodlight floodlight-b"></div>
+      <div class="pitch-stripes"></div>
+      <svg class="center-circle" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+        <circle cx="200" cy="200" r="180" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="200" cy="200" r="6" fill="currentColor"/>
+        <line x1="200" y1="0" x2="200" y2="400" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Nav -->
+    <header class="nav glass">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Fan&nbsp;Park</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#passport" class="nav-gated">Passport</a>
+        <a href="#tonight" class="nav-gated">Tonight</a>
+        <a href="#identity" class="nav-gated">Identity</a>
+        <a href="#standings" class="nav-gated">Standings</a>
+        <a href="#groups-all" class="nav-gated">Groups</a>
+        <a href="#results" class="nav-gated">Results</a>
+        <a href="#golden-boot" class="nav-gated">Stats</a>
+        <a href="#schedule" class="nav-gated">Schedule</a>
+        <a href="#bracket" class="nav-gated">Bracket</a>
+        <a href="#intel" class="nav-gated">Intel</a>
+      </nav>
+      <a class="nav-cta" href="#hero">Pick a nation</a>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section id="hero" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse"></span>
+            Live · Final day of group stage · 27 Jun 2026
+          </p>
+          <h1 class="display">
+            FIFA World Cup&nbsp;2026,<br />
+            <em>48 nations, one summer.</em>
+          </h1>
+          <p class="lede">
+            An unofficial fan companion for the tournament across the United States,
+            Canada and Mexico. Live scores, every group, every bracket line &mdash;
+            on a quiet page that loads in under a second.
+          </p>
+        </div>
+
+        <!-- Hero stat ribbon -->
+        <aside class="ribbon glass">
+          <div class="ribbon-row">
+            <div>
+              <div class="ribbon-num">48</div>
+              <div class="ribbon-lbl">Nations</div>
+            </div>
+            <div>
+              <div class="ribbon-num">104</div>
+              <div class="ribbon-lbl">Fixtures</div>
+            </div>
+            <div>
+              <div class="ribbon-num">16</div>
+              <div class="ribbon-lbl">Host cities</div>
+            </div>
+          </div>
+          <div class="ribbon-foot">
+            <span>Built by Aryan Das</span>
+            <span class="dot">·</span>
+            <span>Unofficial</span>
+            <span class="dot">·</span>
+            <span>Local-only data</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Step 01: shirt name -->
+      <section id="step-name" class="step">
+        <div class="step-head">
+          <span class="step-num">Step 01</span>
+          <h2 class="h2">What goes on the shirt?</h2>
+          <p class="muted">A name to print on your fan passport &mdash; one the terraces would sing.</p>
+        </div>
+        <div class="signup glass">
+          <label class="signup-label" for="shirt-name">Your shirt name</label>
+          <div class="signup-row">
+            <input
+              id="shirt-name"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              maxlength="14"
+              placeholder="ARYAN 26"
+              aria-label="Your shirt name"
+            />
+            <button class="btn-primary" id="generate-passport">
+              Save name
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="signup-help">Stays on this device. No accounts, no cookies, no pixels.</p>
+        </div>
+      </section>
+
+      <!-- Step 02: nation -->
+      <section id="step-nation" class="step">
+        <div class="step-head">
+          <span class="step-num">Step 02</span>
+          <h2 class="h2">Pick your nation</h2>
+          <p class="muted">Who do you live &amp; die for? Pick one &mdash; it pins to your passport for the rest of the tournament.</p>
+        </div>
+        <div class="nation-grid" id="nation-grid" role="radiogroup" aria-label="Choose your nation"></div>
+      </section>
+
+      <!-- Lock notice — only visible when no nation chosen -->
+      <section id="lock-notice" class="lock-notice">
+        <div class="lock-card glass">
+          <div class="lock-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h2 class="h2">Pick a nation to unlock the rest.</h2>
+          <p class="muted">
+            Your passport, tonight's matchday, the group stage, the Golden Boot,
+            the schedule, the bracket and the storylines all open up once you've
+            chosen a team to follow.
+          </p>
+          <a class="btn-primary btn-large" href="#step-nation">
+            Choose a nation
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Passport -->
+      <section id="passport" class="passport-wrap gated" aria-labelledby="passport-h">
+        <div class="section-head">
+          <h2 id="passport-h" class="h2">Your passport</h2>
+          <p class="muted">A small piece of paper for a very long summer.</p>
+        </div>
+
+        <article class="passport glass" id="passport-card" data-state="empty">
+          <header class="passport-head">
+            <div class="passport-stamp">FAN PARK · 2026</div>
+            <div class="passport-id" id="passport-id">— · — · —</div>
+          </header>
+
+          <div class="passport-body">
+            <div class="passport-portrait" id="passport-flag" aria-hidden="true">
+              <span class="passport-portrait-q">?</span>
+            </div>
+            <dl class="passport-meta">
+              <div>
+                <dt>Holder</dt>
+                <dd id="passport-name">— pick a name —</dd>
+              </div>
+              <div>
+                <dt>Nation</dt>
+                <dd id="passport-nation">— pick a nation —</dd>
+              </div>
+              <div>
+                <dt>FIFA rank</dt>
+                <dd id="passport-rank">—</dd>
+              </div>
+              <div>
+                <dt>Captain</dt>
+                <dd id="passport-captain">—</dd>
+              </div>
+              <div>
+                <dt>Coach</dt>
+                <dd id="passport-coach">—</dd>
+              </div>
+              <div>
+                <dt>Talisman</dt>
+                <dd id="passport-talisman">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <footer class="passport-foot">
+            <span id="passport-status">Awaiting pick</span>
+            <button class="link-btn" id="reset-passport" hidden>Change nation</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Your next match -->
+      <section id="live" class="live gated" aria-labelledby="live-h">
+        <div class="section-head">
+          <h2 id="live-h" class="h2">Your next match</h2>
+          <p class="muted">A countdown for the team on your passport. Pick a nation to personalise this.</p>
+        </div>
+
+        <div class="live-card glass" id="live-card">
+          <div class="live-tag">
+            <span class="pulse"></span>
+            <span id="live-tag-text">Featured · Group K decider</span>
+          </div>
+          <div class="live-fixture">
+            <div class="side">
+              <div class="flag flag-col" id="live-flag-a" aria-hidden="true"></div>
+              <div class="side-name" id="live-name-a">Colombia</div>
+              <div class="side-sub" id="live-sub-a">6 pts · GD +3</div>
+            </div>
+            <div class="vs">
+              <div class="countdown" id="countdown">— : — : —</div>
+              <div class="vs-label">kicks off in</div>
+            </div>
+            <div class="side">
+              <div class="flag flag-por" id="live-flag-b" aria-hidden="true"></div>
+              <div class="side-name" id="live-name-b">Portugal</div>
+              <div class="side-sub" id="live-sub-b">4 pts · GD +5</div>
+            </div>
+          </div>
+          <div class="live-foot">
+            <span id="live-when">Sat · 27 Jun · 19:30 ET</span>
+            <span class="muted">Data: NBC Sports · FIFA</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tonight at the World Cup -->
+      <section id="tonight" class="tonight gated" aria-labelledby="tonight-h">
+        <div class="section-head">
+          <h2 id="tonight-h" class="h2">Tonight at the World Cup</h2>
+          <p class="muted">The last four group matches before the bracket locks in.</p>
+        </div>
+        <div class="match-list" id="match-list"></div>
+      </section>
+
+      <!-- Latest results -->
+      <section id="results" class="results gated" aria-labelledby="results-h">
+        <div class="section-head">
+          <h2 id="results-h" class="h2">Latest results</h2>
+          <p class="muted">Scorelines as they come in. Most recent first.</p>
+        </div>
+        <div class="results-list" id="results-list"></div>
+      </section>
+
+      <!-- Nation Identity -->
+      <section id="identity" class="identity gated" aria-labelledby="identity-h">
+        <div class="section-head">
+          <h2 id="identity-h" class="h2">Nation identity</h2>
+          <p class="muted">Everything you need to know about the team on your passport.</p>
+        </div>
+
+        <div class="identity-card glass" id="identity-card" data-state="empty">
+          <header class="identity-head">
+            <div class="identity-flag" id="identity-flag" aria-hidden="true"></div>
+            <div>
+              <div class="identity-name" id="identity-name">Pick a nation first</div>
+              <div class="identity-sub" id="identity-sub">The card fills in once you've chosen.</div>
+            </div>
+          </header>
+          <dl class="identity-meta">
+            <div><dt>Captain</dt><dd id="id-captain">—</dd></div>
+            <div><dt>Head coach</dt><dd id="id-coach">—</dd></div>
+            <div><dt>Star man</dt><dd id="id-star">—</dd></div>
+            <div><dt>Group</dt><dd id="id-group">—</dd></div>
+            <div><dt>FIFA rank</dt><dd id="id-rank">—</dd></div>
+            <div><dt>World Cups</dt><dd id="id-cups">—</dd></div>
+            <div><dt>Best finish</dt><dd id="id-best">—</dd></div>
+            <div><dt>This tournament</dt><dd id="id-form">—</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Group Stage standings (your group, deep) -->
+      <section id="standings" class="groups gated" aria-labelledby="standings-h">
+        <div class="section-head">
+          <h2 id="standings-h" class="h2">The group stage</h2>
+          <p class="muted">Twelve groups, eight third-placed survivors, one long road. Tap a group to see it in full.</p>
+        </div>
+        <div class="group-tabs" id="group-tabs" role="tablist"></div>
+        <div class="group-table glass" id="group-table"></div>
+      </section>
+
+      <!-- All 12 groups overview -->
+      <section id="groups-all" class="groups-all gated" aria-labelledby="groups-all-h">
+        <div class="section-head">
+          <h2 id="groups-all-h" class="h2">The groups</h2>
+          <p class="muted">All twelve, at a glance.</p>
+        </div>
+        <div class="groups-grid" id="groups-grid"></div>
+      </section>
+
+      <!-- Player stats -->
+      <section id="golden-boot" class="scorers gated" aria-labelledby="scorers-h">
+        <div class="section-head">
+          <h2 id="scorers-h" class="h2">Player stats</h2>
+          <p class="muted">Goals, assists, cards. Sixteen days in &mdash; the Golden Boot is still up for grabs.</p>
+        </div>
+        <div class="stat-tabs" id="stat-tabs" role="tablist"></div>
+        <ol class="scorer-list glass" id="scorer-list"></ol>
+      </section>
+
+      <!-- Schedule -->
+      <section id="schedule" class="schedule gated" aria-labelledby="schedule-h">
+        <div class="section-head">
+          <h2 id="schedule-h" class="h2">The schedule</h2>
+          <p class="muted">From the last group game to the final whistle at MetLife.</p>
+        </div>
+        <ol class="schedule-list glass" id="schedule-list"></ol>
+      </section>
+
+      <!-- Road to the Final (mini bracket of confirmed advancers) -->
+      <section id="bracket" class="bracket gated" aria-labelledby="bracket-h">
+        <div class="section-head">
+          <h2 id="bracket-h" class="h2">The road to the final</h2>
+          <p class="muted">
+            Confirmed advancers so far. Top 2 from every group + the 8 best third-placed teams go through.
+            The bracket locks in tonight.
+          </p>
+        </div>
+        <div class="bracket-grid glass">
+          <div class="round">
+            <div class="round-label">Group winners</div>
+            <div class="tie"><span>Mexico</span><span class="tie-sep">A1</span></div>
+            <div class="tie"><span>Switzerland</span><span class="tie-sep">B1</span></div>
+            <div class="tie"><span>Brazil</span><span class="tie-sep">C1</span></div>
+            <div class="tie"><span>USA</span><span class="tie-sep">D1</span></div>
+            <div class="tie"><span>Germany</span><span class="tie-sep">E1</span></div>
+            <div class="tie"><span>Netherlands</span><span class="tie-sep">F1</span></div>
+          </div>
+          <div class="round">
+            <div class="round-label">More winners</div>
+            <div class="tie"><span>Egypt</span><span class="tie-sep">G1</span></div>
+            <div class="tie"><span>France</span><span class="tie-sep">I1</span></div>
+            <div class="tie"><span>Argentina</span><span class="tie-sep">J1</span></div>
+            <div class="tie"><span>Colombia</span><span class="tie-sep">K1*</span></div>
+            <div class="tie tie-proj"><span>Group H</span><span class="tie-sep">TBD</span></div>
+            <div class="tie tie-proj"><span>Group L</span><span class="tie-sep">TBD</span></div>
+          </div>
+          <div class="round">
+            <div class="round-label">Runners-up</div>
+            <div class="tie"><span>South Africa</span><span class="tie-sep">A2</span></div>
+            <div class="tie"><span>Canada</span><span class="tie-sep">B2</span></div>
+            <div class="tie"><span>Morocco</span><span class="tie-sep">C2</span></div>
+            <div class="tie"><span>Australia</span><span class="tie-sep">D2</span></div>
+            <div class="tie"><span>Ivory Coast</span><span class="tie-sep">E2</span></div>
+            <div class="tie"><span>Japan</span><span class="tie-sep">F2</span></div>
+            <div class="tie"><span>Norway</span><span class="tie-sep">I2</span></div>
+            <div class="tie"><span>Portugal</span><span class="tie-sep">K2*</span></div>
+          </div>
+          <div class="round">
+            <div class="round-label">Road ahead</div>
+            <div class="tie tie-proj"><span>Round of 32</span><span class="tie-sep">28 Jun – 3 Jul</span></div>
+            <div class="tie tie-proj"><span>Round of 16</span><span class="tie-sep">4 – 7 Jul</span></div>
+            <div class="tie tie-proj"><span>Quarter-finals</span><span class="tie-sep">9 – 11 Jul</span></div>
+            <div class="tie tie-proj"><span>Semi-finals</span><span class="tie-sep">14 – 15 Jul</span></div>
+            <div class="tie tie-final"><span>Final · MetLife</span><span class="tie-sep">19 Jul</span></div>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:14px;text-align:center;">
+          *Group K positions pending tonight's Colombia vs Portugal.
+        </p>
+      </section>
+
+      <!-- Round of 32 -->
+      <section id="full-bracket" class="full-bracket gated" aria-labelledby="full-bracket-h">
+        <div class="section-head">
+          <h2 id="full-bracket-h" class="h2">Round of 32</h2>
+          <p class="muted">
+            Pre-set bracket slots from FIFA. Eight ties locked tonight after group finals;
+            the rest fill in once the eight best third-placed teams are known.
+            Source: Sky Sports.
+          </p>
+        </div>
+        <div class="r32-grid" id="r32-grid"></div>
+      </section>
+
+      <!-- Wallchart -->
+      <section id="wallchart" class="wallchart gated" aria-labelledby="wallchart-h">
+        <div class="wallchart-card glass">
+          <div>
+            <span class="step-num">Pin-up</span>
+            <h2 id="wallchart-h" class="h2">The wallchart</h2>
+            <p class="muted">All 104 fixtures on one A2 sheet &mdash; pencil-in the scores as they happen. Free, no email required.</p>
+          </div>
+          <a class="btn-primary btn-large" href="#" id="download-wallchart">
+            Download A2 PDF (1.2 MB)
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Fan Park Intel -->
+      <section id="intel" class="intel gated" aria-labelledby="intel-h">
+        <div class="section-head">
+          <h2 id="intel-h" class="h2">Fan Park Intel</h2>
+          <p class="muted">The storylines worth watching from here.</p>
+        </div>
+        <div class="intel-grid" id="intel-grid"></div>
+      </section>
+
+      <!-- Closing -->
+      <section class="closing gated">
+        <div class="closing-card glass">
+          <h2 class="h2">No accounts. No pixels. Just the football.</h2>
+          <p class="muted">
+            Your name and nation are stored on this device only. Clear your
+            browser and the passport disappears with it.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Fan Park 2026</p>
+          <p class="muted small">An unofficial fan companion. Not affiliated with FIFA.</p>
+        </div>
+        <div>
+          <p class="footer-title">Privacy</p>
+          <p class="muted small">No accounts. No tracking pixels. State is stored locally in your browser.</p>
+        </div>
+        <div>
+          <p class="footer-title">Type</p>
+          <p class="muted small">Bebas Neue &amp; Inter · JetBrains Mono on the scoreboard.</p>
+        </div>
+        <div>
+          <p class="footer-title">More</p>
+          <p class="muted small">
+            <a href="#" class="footer-link">F1 2026 Park</a><br />
+            <a href="#" class="footer-link">IPL 2026 Park</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">
+        Built with care by <strong>Aryan Das</strong> &middot; <a href="#" class="footer-link">@aryan</a>
+      </p>
+    </footer>
+
+    <script defer src="./app.js"></script>
+  </body>
+</html>
